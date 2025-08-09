@@ -1,0 +1,92 @@
+<h1>Mark</h1>
+  <nav>
+    <a href="#about">Обо мне</a>
+    <a href="#program">Программа</a>
+    <a href="#results">Результаты</a>
+    <a href="#contact">Контакты</a>
+  </nav>
+</header>
+
+<div class="hero" id="hero">
+  <div class="hero-content">
+    <h2>Привет, я Mark — твой онлайн фитнес-наставник</h2>
+    <p>Помогаю стать сильнее, увереннее и здоровее. Запишись на консультацию и начни менять свою жизнь уже сегодня!</p>
+    <button class="btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})">Записаться</button>
+  </div>
+</div>
+
+<section id="about">
+  <h2>Для кого этот тренинг?</h2>
+  <ul>
+    <li>Для тех, кто хочет изменить тело и не знает, с чего начать</li>
+    <li>Для тех, кто пробовал, но не добился результата</li>
+    <li>Для тех, кто устал от противоречивых советов из интернета</li>
+    <li>Для тех, кому нужна поддержка и мотивация</li>
+  </ul>
+</section>
+
+<section id="program">
+  <h2>Что входит в программу</h2>
+  <ul>
+    <li>Персональный план тренировок под твои цели</li>
+    <li>Правильное питание без голодовок и скучных блюд</li>
+    <li>Поддержка и контроль результата</li>
+    <li>Разбор техники упражнений и индивидуальные рекомендации</li>
+  </ul>
+</section>
+
+<section id="results">
+  <h2>Результаты моих клиентов</h2>
+  <div class="results">
+    <div class="card">
+      <img src="https://i.ibb.co/wBNrBNq/alina-before-after.jpg" alt="Алина до и после" />
+      <p><strong>Алина</strong> — минус 12 кг за 6 месяцев, без потери энергии</p>
+    </div>
+    <div class="card">
+      <img src="https://i.ibb.co/9tw4sMh/vladislav.jpg" alt="Владислав" />
+      <p><strong>Владислав</strong> — +15 кг мышц и звание «Мастер спорта»</p>
+    </div>
+    <div class="card">
+      <img src="https://i.ibb.co/M6bMWkk/svyatoslav.jpg" alt="Святослав" />
+      <p><strong>Святослав</strong> — +20 кг, участие в соревнованиях</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Записаться на консультацию</h2>
+  <form id="contactForm">
+    <label for="name">Имя</label>
+    <input type="text" id="name" name="name" required placeholder="Ваше имя" />
+    <label for="phone">Телефон или Telegram</label>
+    <input type="text" id="phone" name="phone" required placeholder="+7 999 999-99-99 или @telegram" />
+    <button type="submit">Отправить заявку</button>
+    <p id="status"></p>
+  </form>
+</section>
+
+<footer>
+  <p>© 2025 Mark. Все права защищены.</p>
+</footer>
+
+<script>
+  const form = document.getElementById('contactForm');
+  const status = document.getElementById('status');
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+
+    if (!form.name.value.trim() || !form.phone.value.trim()) {
+      status.style.color = 'red';
+      status.textContent = 'Пожалуйста, заполните все поля';
+      return;
+    }
+
+    status.style.color = 'limegreen';
+    status.textContent = 'Спасибо! Ваша заявка принята. Скоро свяжусь с вами.';
+    form.reset();
+  });
+</script>
+
+</body>
+</html>
